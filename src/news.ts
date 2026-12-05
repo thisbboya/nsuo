@@ -29,6 +29,7 @@ const tag = (item: string, name: string) => {
 
 export function parseFeed(xml: string, feedUrl: string): Story[] {
   const out: Story[] = [];
+  const google = feedUrl.includes("news.google.com");
   const bing = feedUrl.includes("bing.com");
   for (const item of xml.match(/<item[\s>][\s\S]*?<\/item>/gi) ?? []) {
     let title = tag(item, "title");
