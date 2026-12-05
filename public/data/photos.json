@@ -1,0 +1,24 @@
+[
+ {
+  "id": "twifo_praso",
+  "before": {
+   "src": "/img/twifo_praso-before.jpg",
+   "date": "2017-01-27"
+  },
+  "after": {
+   "src": "/img/twifo_praso-after.jpg",
+   "date": "2026-01-25"
+  }
+ },
+ {
+  "id": "daboase",
+  "before": {
+   "src": "/img/daboase-before.jpg",
+   "date": "2018-01-17"
+  },
+  "after": {
+   "src": "/img/daboase-after.jpg",
+   "date": "2026-01-25"
+  }
+ }
+]

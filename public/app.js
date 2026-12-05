@@ -78,11 +78,23 @@ function showSite(s) {
   p.innerHTML = `
     <h3>${esc(s.name)} · ${esc(s.river)} river</h3>
     <p class="meta">${esc(s.kind)}. Last 12 months: <b style="color:${m.color}">${m.label}</b>${change != null && Math.abs(change) > 0.015 ? ` · ${change > 0 ? "muddier" : "clearer"} than ${s.monthly[0][0].slice(0, 4)}` : ""}</p>
+    ${photos[s.id]?.before && photos[s.id]?.after ? pairHtml(s, photos[s.id]).replace('<div class="pair"><h3>' + esc(s.name) + " · " + esc(s.river) + "</h3>", '<div class="pair" style="padding:0;margin-bottom:12px">') : ""}
     ${chart(s.monthly)}
     <p class="meta">Each dot is one month from Sentinel-2 satellite images (red vs green light reflected by the water). The line is the 12-month average. It shows change over time. It isn't the same scale as the NTU numbers below.</p>
     ${s.reported.length ? `<b>What officials have said</b><ul class="readings">${s.reported.map((r) => `<li><b>${Number(r.ntu).toLocaleString()} NTU</b>${r.design_limit_ntu ? ` (plant built for ${Number(r.design_limit_ntu).toLocaleString()})` : ""} · ${esc(r.place)}, ${esc(r.date || "date not given")}<br><small>${esc(r.who_said_it)}${r.notes ? ". " + esc(r.notes) : ""} · <a href="${esc(r.source_url)}" target="_blank" rel="noopener">source</a></small></li>`).join("")}</ul><p class="meta">Safe drinking water is under 5 NTU.</p>` : ""}`;
   p.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+
+/* ---------- before / after ---------- */
+let photos = {};
+const fmtDate = (d) => new Date(d).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+const pairHtml = (s, p) => `<div class="pair"><h3>${esc(s.name)} · ${esc(s.river)}</h3><div class="two">
+  <figure><img src="${p.before.src}" alt="${esc(s.name)} from satellite, ${fmtDate(p.before.date)}" loading="lazy"><figcaption>${fmtDate(p.before.date)}</figcaption></figure>
+  <figure><img src="${p.after.src}" alt="${esc(s.name)} from satellite, ${fmtDate(p.after.date)}" loading="lazy"><figcaption>${fmtDate(p.after.date)}</figcaption></figure></div></div>`;
+Promise.all([fetch("/data/photos.json").then((r) => r.json()).catch(() => []), fetch("/data/rivers.json").then((r) => r.json())]).then(([ph, rv]) => {
+  photos = Object.fromEntries(ph.map((p) => [p.id, p]));
+  $("#photos").innerHTML = rv.filter((s) => photos[s.id]?.before && photos[s.id]?.after).map((s) => pairHtml(s, photos[s.id])).join("");
+});
 
 /* ---------- reports on the map + list ---------- */
 const pinIcon = L.divIcon({ className: "", html: '<i class="pin" style="width:16px;height:16px"></i>', iconSize: [16, 16], iconAnchor: [8, 16] });
@@ -201,20 +213,25 @@ $("#form").onsubmit = async (e) => {
 };
 
 /* ---------- news ---------- */
-let newsLoaded = false, oldest = null, lastDay = "";
+let newsLoaded = false, oldest = null, lastDay = "", topic = "";
+const TOPIC = { health: "Health", water: "Water", arrests: "Arrests & courts", land: "Land & forests", politics: "Politics" };
 async function loadNews() {
   newsLoaded = true;
-  const list = await fetch("/api/news" + (oldest ? "?before=" + oldest : "")).then((r) => r.json()).catch(() => []);
+  const q = new URLSearchParams();
+  if (oldest) q.set("before", oldest);
+  if (topic) q.set("topic", topic);
+  const list = await fetch("/api/news?" + q).then((r) => r.json()).catch(() => []);
   const box = $("#news");
   if (!list.length && !oldest) { box.innerHTML = "<p style='padding:18px'>No stories yet. Check back soon.</p>"; return; }
   for (const n of list) {
     const day = new Date(n.published).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
     if (day !== lastDay) { box.insertAdjacentHTML("beforeend", `<div class="day">${day}</div>`); lastDay = day; }
-    box.insertAdjacentHTML("beforeend", `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}<small>${esc(n.source)} · ${ago(n.published)}</small></a>`);
+    box.insertAdjacentHTML("beforeend", `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}<small>${TOPIC[n.topic] ? TOPIC[n.topic] + " · " : ""}${esc(n.source)} · ${ago(n.published)}</small></a>`);
     oldest = n.published;
   }
   $("#more").hidden = list.length < 30;
 }
 $("#more").onclick = loadNews;
+document.querySelectorAll("input[name=topic]").forEach((i) => (i.onchange = () => { topic = i.value; oldest = null; lastDay = ""; $("#news").innerHTML = ""; loadNews(); }));
 
 route();

@@ -4,7 +4,8 @@ CREATE TABLE IF NOT EXISTS news (
   title TEXT NOT NULL,
   source TEXT,
   published INTEGER NOT NULL,
-  added INTEGER NOT NULL
+  added INTEGER NOT NULL,
+  topic TEXT NOT NULL DEFAULT 'other'
 );
 CREATE INDEX IF NOT EXISTS news_pub ON news (published DESC);
 

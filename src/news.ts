@@ -5,6 +5,7 @@
 export const FEEDS = [
   "https://www.bing.com/news/search?q=galamsey&format=rss",
   "https://www.bing.com/news/search?q=%22illegal+mining%22+Ghana&format=rss",
+  ...["mercury", "health", "kidney", "water", "river", "cocoa", "arrested", "forest"].map((w) => `https://www.bing.com/news/search?q=galamsey+${w}&format=rss`),
   "https://www.myjoyonline.com/feed/",
   "https://citinewsroom.com/feed/",
   "https://www.graphic.com.gh/news/general-news.feed?type=rss",
@@ -12,9 +13,19 @@ export const FEEDS = [
   "https://3news.com/feed/",
 ];
 
-const KEEP = /galamsey|illegal (small[- ]scale )?mining|illegal miners?|naimos|small[- ]scale mining|excavators? (seized|burnt|burned)|mining in forest|turbidity/i;
+// The headline itself has to be about illegal mining.
+const KEEP = /galamsey|illegal (small[- ]scale )?(gold )?mining|illegal miners?|naimos|chanfan|excavators? (seized|burnt|burned|impounded)|mining in (forest|river|water)|mercury (poisoning|pollution|contamination|exposure)|(river|water) (pollution|turbidity)/i;
 
-export type Story = { url: string; title: string; source: string; published: number };
+export const TOPICS: [string, RegExp][] = [
+  ["health", /health|mercury|arsenic|cyanide|kidney|dialysis|hospital|birth|deform|disease|cancer|placenta|doctor|paediatric|pediatric|poison|abortion|miscarriage/i],
+  ["water", /river|water|turbidity|gwl|ghana water|treatment plant|pra|offin|birim|densu|ankobra|tano|weija|fish/i],
+  ["arrests", /arrest|court|prosecut|jail|sentenc|seiz|excavator|naimos|task force|military|navy|soldier|police|raid|crackdown|operation/i],
+  ["land", /forest|cocoa|farm|land|reclam|reserve|crop|tree|food/i],
+  ["politics", /mahama|minister|parliament|gov'?t|government|ndc|npp|ban|policy|state of emergency|mp|president|chief|chiefs|king|otumfuo|okyenhene/i],
+];
+export const topicOf = (title: string) => TOPICS.find(([, re]) => re.test(title))?.[0] ?? "other";
+
+export type Story = { url: string; title: string; source: string; published: number; topic: string };
 
 const decode = (s: string) =>
   s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
@@ -42,12 +53,10 @@ export function parseFeed(xml: string, feedUrl: string): Story[] {
       const i = title.lastIndexOf(" - ");
       if (i > 0) { source = source || title.slice(i + 3); title = title.slice(0, i); }
     }
-    // Outlet feeds tag lots of unrelated stories with a "galamsey" category, so for them
-    // the headline has to say it. Google News results were already searched for it.
-    const text = google || bing ? `${title} ${tag(item, "description").slice(0, 400)}` : title;
-    if (!link || !title || !KEEP.test(text)) continue;
+    if (!link || !title || !KEEP.test(title)) continue;
+    if (/^(livestream|live:|watch:|video:|podcast)/i.test(title)) continue;
     const when = Date.parse(tag(item, "pubDate")) || Date.now();
-    out.push({ url: link, title, source, published: when });
+    out.push({ url: link, title, source, published: when, topic: topicOf(title) });
   }
   return out;
 }
@@ -75,8 +84,8 @@ export async function pullNews(db: D1Database): Promise<{ added: number; feeds: 
     const k = titleKey(s.title);
     if (seen.has(k)) continue;
     seen.add(k);
-    const r = await db.prepare("INSERT OR IGNORE INTO news (url, title, source, published, added) VALUES (?, ?, ?, ?, ?)")
-      .bind(s.url, s.title.slice(0, 300), s.source.slice(0, 80), Math.min(s.published, Date.now()), Date.now()).run();
+    const r = await db.prepare("INSERT OR IGNORE INTO news (url, title, source, published, added, topic) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(s.url, s.title.slice(0, 300), s.source.slice(0, 80), Math.min(s.published, Date.now()), Date.now(), s.topic).run();
     added += r.meta.changes ?? 0;
   }
   return { added, feeds };

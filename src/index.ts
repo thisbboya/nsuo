@@ -96,7 +96,10 @@ async function api(req: Request, env: Env, url: URL): Promise<Response> {
 
   if (p === "/api/news" && m === "GET") {
     const before = Number(url.searchParams.get("before")) || Date.now() + 1;
-    const r = await env.DB.prepare("SELECT title, url, source, published FROM news WHERE published < ? ORDER BY published DESC LIMIT 30").bind(before).all();
+    const topic = url.searchParams.get("topic");
+    const r = topic
+      ? await env.DB.prepare("SELECT title, url, source, published, topic FROM news WHERE published < ? AND topic = ? ORDER BY published DESC LIMIT 30").bind(before, topic).all()
+      : await env.DB.prepare("SELECT title, url, source, published, topic FROM news WHERE published < ? ORDER BY published DESC LIMIT 30").bind(before).all();
     return json(r.results, 200, "public, max-age=60");
   }
 

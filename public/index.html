@@ -17,6 +17,7 @@
   <nav>
     <a href="#map">Map</a>
     <a href="#report" class="cta">Report</a>
+    <a href="#health">Health</a>
     <a href="#news">News</a>
     <a href="#help">Who to call</a>
   </nav>
@@ -38,6 +39,9 @@
       <span><i class="pin"></i>community report</span>
     </div>
     <div id="panel" class="panel" hidden></div>
+    <h2 class="sub">Before and after, from space</h2>
+    <p class="lead">Same 5 km square, dry season, a few years apart. Brown water and bare orange ground are mining.</p>
+    <div id="photos" class="pairs"></div>
     <h2 class="sub">Latest reports</h2>
     <div id="feed" class="cards"></div>
   </section>
@@ -84,10 +88,54 @@
     </form>
   </section>
 
+
+  <!-- HEALTH -->
+  <section class="view" data-view="health" hidden>
+    <h1>What it does to people</h1>
+    <p class="lead">Galamsey uses mercury to pull gold out of the soil, and digging churns up arsenic, lead and cadmium that sit in the ground. All of it ends up in the rivers people drink from, the fish they eat and the soil they farm. Here's what's actually been measured, and what doctors are warning about but hasn't been proven yet.</p>
+    <p class="key"><span class="ev strong">Measured</span> tested in people, water or soil <span class="ev mid">Official</span> from a government or health body <span class="ev weak">Warning</span> doctors and experts, not yet proven in a study</p>
+
+    <h2 class="sub">Kidneys</h2>
+    <div class="cards">
+      <article class="card"><span class="ev strong">Measured</span><h3>More mercury in the blood, weaker kidneys</h3><p>In a study of 110 miners at Bibiani, 55% had more mercury in their blood than the safe limit for workers. The more mercury, the more protein in their urine and the worse their kidneys filtered, which are early signs of kidney damage.</p><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5488392/" target="_blank" rel="noopener">Study (2017)</a></article>
+      <article class="card"><span class="ev weak">Warning</span><h3>Children needing dialysis</h3><p>The Minority Leader told Parliament doctors are seeing more kidney problems in children from mining areas, some needing dialysis, with mercury showing up on X-rays. The Paediatric Society of Ghana warns exposure could trigger acute kidney disease in children.</p><a href="https://www.gbcghanaonline.com/general/minority-leader-mercury/2025/" target="_blank" rel="noopener">GBC</a> · <a href="https://www.myjoyonline.com/exposure-to-galamsey-linked-pollution-could-trigger-acute-kidney-disease-pediatric-society/" target="_blank" rel="noopener">Paediatric Society</a></article>
+    </div>
+
+    <h2 class="sub">Pregnancy and babies</h2>
+    <div class="cards">
+      <article class="card"><span class="ev weak">Warning</span><h3>Heavy metals in placentas</h3><p>A professor at KNUST says he examined over 4,000 placentas from mining areas and found heavy metals in them, and linked around 500 miscarriages to it. This hasn't been published as a peer-reviewed study yet.</p><a href="https://www.ghanaweb.com/GhanaHomePage/health/Heavy-metals-contaminating-placental-tissues-of-pregnant-women-in-mining-areas-Prof-Ossei-2002584" target="_blank" rel="noopener">GhanaWeb</a> · <a href="https://www.myjoyonline.com/research-links-500-spontaneous-abortions-to-galamsey-related-placental-contamination-prof-sampene/" target="_blank" rel="noopener">MyJoyOnline</a></article>
+      <article class="card"><span class="ev weak">Warning</span><h3>Babies born with deformities</h3><p>Hospitals near mining areas, including Catholic hospitals the bishops have data from, report more babies born with defects of the face, eyes and limbs. Mercury is known to harm babies in the womb, but no study has yet linked these cases to galamsey directly.</p><a href="https://www.cnn.com/interactive/asequals/ghana-illegal-gold-mining-galamsey-birth-defects-as-equals-intl-cmd/" target="_blank" rel="noopener">CNN investigation</a> · <a href="https://gna.org.gh/2026/11/beyond-the-polluted-rivers-how-mercury-from-galamsey-seeps-into-ghanas-food-chain/" target="_blank" rel="noopener">GNA</a></article>
+    </div>
+
+    <h2 class="sub">Soil, food and fish</h2>
+    <div class="cards">
+      <article class="card"><span class="ev strong">Measured</span><h3>Mercury 130× the safe level in soil</h3><p>Pure Earth and Ghana's EPA tested soil, water, air, fish and crops in six regions. Soil at Konongo Zongo (Ashanti) had 1,342 ppm of mercury, over 130 times the safe limit.</p><a href="https://www.pureearth.org/wp-content/uploads/2025/10/FCDO-Report_Final-Version-V3_31.07.25.pdf" target="_blank" rel="noopener">Pure Earth report (2025)</a></article>
+      <article class="card"><span class="ev strong">Measured</span><h3>Fish in the Tano</h3><p>Arsenic and mercury in fish from the Tano river were above FAO/WHO limits. In the Pure Earth study, fish mercury was under the limit, but they only tested a few fish.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7327258" target="_blank" rel="noopener">Study</a></article>
+      <article class="card"><span class="ev strong">Measured</span><h3>Cocoa beans mostly fine, the soil isn't</h3><p>In Fanteakwa, cocoa beans were within safety limits for mercury, but some farm soil had too much cadmium. Where galamsey takes over, cocoa and maize yields have dropped by close to half.</p><a href="https://eqa.unibo.it/article/download/14016/14515" target="_blank" rel="noopener">Cocoa study</a> · <a href="https://www.emerald.com/agjsr/article/44/2/179/1388154/Environmental-and-socioeconomic-consequences-of" target="_blank" rel="noopener">Review</a></article>
+    </div>
+
+    <h2 class="sub">Drinking water</h2>
+    <div class="cards">
+      <article class="card"><span class="ev mid">Official</span><h3>Treatment plants that can't cope</h3><p>Safe drinking water is under 5 NTU. Ghana Water has reported 14,000 NTU at Sekyere Hemang (built for 2,000), 32,000 NTU at Kwanyaku (built for 2,500) and around 12,000 NTU at Daboase. The Kyebi plant has been shut for over a year. When plants shut, people go back to wells and streams.</p><a href="#map">See the river map</a></article>
+      <article class="card"><span class="ev mid">Official</span><h3>Muddy water is also harder to make safe</h3><p>Plants have to use far more chemicals to clean very muddy water, and particles can shield germs from chlorine. That's why plants shut down instead of pushing bad water through.</p><a href="https://www.graphic.com.gh/news/general-news/gwcl-bemoans-cost-of-water-treatment.html" target="_blank" rel="noopener">Graphic</a></article>
+    </div>
+
+    <div class="card warn" style="margin-top:20px"><b>If you live near galamsey:</b> don't drink river or stream water without boiling and filtering it (boiling kills germs but doesn't remove mercury, so use a clean source where you can). Don't eat fish caught right below mining sites. Keep children away from mining pits and the water in them. If a child has swelling, very little urine or blood in their urine, see a doctor.</div>
+    <p class="fine">Know of a study we've missed? Open an issue on <a href="https://github.com/thisbboya/nsuo/issues">GitHub</a>.</p>
+  </section>
+
   <!-- NEWS -->
   <section class="view" data-view="news" hidden>
     <h1>Galamsey news</h1>
-    <p class="lead">Every galamsey story from Ghanaian outlets, in one place. Updated every 30 minutes.</p>
+    <p class="lead">Only stories about illegal mining, from Ghanaian and international outlets. Updated every 30 minutes.</p>
+    <div class="seg" id="topics">
+      <label><input type="radio" name="topic" value="" checked><span>All</span></label>
+      <label><input type="radio" name="topic" value="health"><span>Health</span></label>
+      <label><input type="radio" name="topic" value="water"><span>Water</span></label>
+      <label><input type="radio" name="topic" value="arrests"><span>Arrests & courts</span></label>
+      <label><input type="radio" name="topic" value="land"><span>Land & forests</span></label>
+      <label><input type="radio" name="topic" value="politics"><span>Politics</span></label>
+    </div>
     <div id="news" class="news"></div>
     <button id="more" class="ghost wide" hidden>Older stories</button>
   </section>

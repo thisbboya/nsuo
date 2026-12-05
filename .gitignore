@@ -4,3 +4,4 @@ node_modules
 pipeline/run.log
 __pycache__
 .admin-token
+pipeline/*.log

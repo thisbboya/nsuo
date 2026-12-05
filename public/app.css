@@ -91,3 +91,19 @@ button { font: inherit; cursor: pointer; border: 0; border-radius: 12px; }
 footer { max-width: 860px; margin: 0 auto; padding: 0 16px 40px; }
 
 @media (max-width: 560px) { h1 { font-size: 28px; } nav a { padding: 6px 9px; } }
+
+.ev { display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
+.ev.strong { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green); }
+.ev.mid { background: color-mix(in srgb, var(--blue) 15%, transparent); color: var(--blue); }
+.ev.weak { background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+.key { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.key .ev { margin: 0 4px 0 0; }
+.card a { font-size: 14px; }
+#topics { margin: 0 0 14px; }
+.pairs { display: grid; gap: 14px; }
+.pair { background: var(--card); border-radius: var(--r); padding: 14px; }
+.pair h3 { margin: 0 0 8px; font-size: 17px; }
+.pair .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pair figure { margin: 0; }
+.pair img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
+.pair figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }

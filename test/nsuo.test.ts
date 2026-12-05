@@ -41,6 +41,17 @@ describe("media", () => {
   });
 });
 
+describe("topics", () => {
+  it("drops stories that only mention galamsey in the body", () => {
+    const out = parseFeed(rss(item("Cyberattacks and new cedi notes up for discussion", "also galamsey")), "https://www.bing.com/news/search?q=galamsey&format=rss");
+    expect(out).toHaveLength(0);
+  });
+  it("tags health stories", () => {
+    const [s] = parseFeed(rss(item("Galamsey: children in mining areas now need dialysis, doctors say")), "https://gna.org.gh/feed/");
+    expect(s.topic).toBe("health");
+  });
+});
+
 describe("bing", () => {
   it("unwraps Bing redirect links and keeps the outlet name", () => {
     const xml = `<rss><channel><item><title>Galamsey: Navy to set up river bases</title><link>http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;url=https%3a%2f%2fwww.adomonline.com%2fnavy-bases%2f&amp;c=1</link><pubDate>Fri, 04 Dec 2026 12:58:00 GMT</pubDate><News:Source>Adomonline.com</News:Source></item></channel></rss>`;
