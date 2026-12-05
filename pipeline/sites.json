@@ -1,0 +1,90 @@
+[
+ {
+  "id": "twifo_praso",
+  "river": "Pra",
+  "name": "Twifo Praso",
+  "lat": 5.6116,
+  "lon": -1.5497,
+  "kind": "mining area"
+ },
+ {
+  "id": "daboase",
+  "river": "Pra",
+  "name": "Daboase",
+  "lat": 5.0944,
+  "lon": -1.6441,
+  "kind": "Ghana Water intake (Takoradi supply)"
+ },
+ {
+  "id": "beposo",
+  "river": "Pra",
+  "name": "Beposo",
+  "lat": 5.1233,
+  "lon": -1.6128,
+  "kind": "lower Pra"
+ },
+ {
+  "id": "dunkwa",
+  "river": "Offin",
+  "name": "Dunkwa-on-Offin",
+  "lat": 5.9679,
+  "lon": -1.7873,
+  "kind": "mining area"
+ },
+ {
+  "id": "barekese",
+  "river": "Offin",
+  "name": "Barekese",
+  "lat": 6.8503,
+  "lon": -1.7342,
+  "kind": "Ghana Water reservoir (Kumasi supply)"
+ },
+ {
+  "id": "kibi",
+  "river": "Birim",
+  "name": "Kibi",
+  "lat": 6.1657,
+  "lon": -0.5502,
+  "kind": "Ghana Water intake (shut)"
+ },
+ {
+  "id": "potrase",
+  "river": "Densu",
+  "name": "Potrase",
+  "lat": 6.1076,
+  "lon": -0.5649,
+  "kind": "upper Densu"
+ },
+ {
+  "id": "nsawam",
+  "river": "Densu",
+  "name": "Nsawam",
+  "lat": 5.8144,
+  "lon": -0.3458,
+  "kind": "Densu, upstream of Weija"
+ },
+ {
+  "id": "swedru",
+  "river": "Ayensu",
+  "name": "Agona Swedru",
+  "lat": 5.5345,
+  "lon": -0.7007,
+  "kind": "Ayensu, near Kwanyaku headworks"
+ },
+ {
+  "id": "elubo",
+  "river": "Tano",
+  "name": "Elubo",
+  "lat": 5.2889,
+  "lon": -2.7726,
+  "kind": "Tano at the Ivorian border"
+ },
+ {
+  "id": "weija",
+  "river": "Densu",
+  "name": "Weija",
+  "lat": 5.5792,
+  "lon": -0.3306,
+  "kind": "Ghana Water reservoir (west Accra supply)"
+ }
+]

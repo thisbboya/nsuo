@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nsuo · review</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main>
+  <h1>Review reports</h1>
+  <p class="lead">Take out any names, phone numbers or anything that could identify the reporter before you approve.</p>
+  <div class="card form" id="login">
+    <label>Admin token<input id="tok" type="password" autocomplete="off"></label>
+    <button class="primary" id="go">Open</button>
+  </div>
+  <div class="seg" id="tabs" hidden style="margin:12px 0">
+    <label><input type="radio" name="s" value="pending" checked><span>Waiting</span></label>
+    <label><input type="radio" name="s" value="live"><span>Live</span></label>
+    <label><input type="radio" name="s" value="rejected"><span>Rejected</span></label>
+  </div>
+  <div id="list"></div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let token = sessionStorage.getItem("t") || "";
+const api = (p, o = {}) => fetch(p, { ...o, headers: { ...(o.headers || {}), authorization: "Bearer " + token } });
+async function media(key, type) {
+  const r = await api("/media/" + key); if (!r.ok) return "";
+  const u = URL.createObjectURL(await r.blob());
+  return type.startsWith("video/") ? `<video src="${u}" controls style="width:100%;border-radius:10px"></video>` : `<img src="${u}" style="width:100%;border-radius:10px">`;
+}
+async function load() {
+  const s = document.querySelector("input[name=s]:checked").value;
+  const r = await api("/api/admin/reports?status=" + s);
+  if (r.status === 401) { sessionStorage.removeItem("t"); $("#login").hidden = false; return alert("Wrong token"); }
+  $("#login").hidden = true; $("#tabs").hidden = false;
+  const list = await r.json();
+  $("#list").innerHTML = list.length ? "" : "<p class='lead'>Nothing here.</p>";
+  for (const x of list) {
+    const el = document.createElement("div");
+    el.className = "card form"; el.style.marginBottom = "12px";
+    el.innerHTML = `<p class="tagline">${new Date(x.created).toLocaleString()} · ${esc(x.region || "no region")} · ${esc(x.kind)} · ${x.lat ?? "-"}, ${x.lon ?? "-"}</p>
+      <label>Place<input class="place" value="${esc(x.place)}"></label>
+      <label>Text<textarea class="body" rows="5">${esc(x.body)}</textarea></label>
+      <div class="gallery">${(await Promise.all(x.media.map((m) => media(m.key, m.type)))).join("")}</div>
+      <div class="actions"><button class="primary ok" style="width:auto;padding:10px 18px">Approve</button><button class="ghost no">Reject and delete files</button></div>`;
+    const set = async (status) => {
+      await api("/api/admin/reports/" + x.id, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ status, body: el.querySelector(".body").value, place: el.querySelector(".place").value }) });
+      el.remove();
+    };
+    el.querySelector(".ok").onclick = () => set("live");
+    el.querySelector(".no").onclick = () => confirm("Reject this report and delete its photos and videos?") && set("rejected");
+    $("#list").append(el);
+  }
+}
+$("#go").onclick = () => { token = $("#tok").value.trim(); sessionStorage.setItem("t", token); load(); };
+document.querySelectorAll("input[name=s]").forEach((i) => (i.onchange = load));
+if (token) load();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "nsuo",
+  "account_id": "ad9a9738b40944e26eb6334a0dc4d12c",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/media/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "nsuo", "database_id": "bd96b712-6cd3-4efb-9824-804b72357f6a" }],
+  // photos and short videos (KV: free, max 25 MB a file)
+  "kv_namespaces": [{ "binding": "MEDIA", "id": "1a95154382304fa5950301ed06f6f7c6" }],
+  "ratelimits": [
+    { "name": "REPORTS", "namespace_id": "1004", "simple": { "limit": 8, "period": 60 } },
+    { "name": "READS", "namespace_id": "1005", "simple": { "limit": 120, "period": 60 } }
+  ],
+  // pull galamsey news every 30 minutes
+  "triggers": { "crons": ["*/30 * * * *"] }
+  // secrets: ADMIN_TOKEN (for /admin), SALT (for hashing IPs)
+}

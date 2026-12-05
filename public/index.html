@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nsuo · galamsey and Ghana's rivers</title>
+<meta name="description" content="See how muddy Ghana's rivers are from satellite, report galamsey in your area without giving your name, and follow every galamsey story in one feed.">
+<meta property="og:title" content="Nsuo · galamsey and Ghana's rivers">
+<meta property="og:description" content="Satellite river tracking, anonymous community reports, and all the galamsey news in one place.">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <a href="#map" class="brand">Nsuo</a>
+  <nav>
+    <a href="#map">Map</a>
+    <a href="#report" class="cta">Report</a>
+    <a href="#news">News</a>
+    <a href="#help">Who to call</a>
+  </nav>
+</header>
+
+<main>
+  <!-- MAP -->
+  <section id="map-view" class="view" data-view="map">
+    <div class="intro">
+      <h1>What galamsey is doing to our water</h1>
+      <p>Each dot on a river is measured from satellite images every month since 2017. The other pins are reports from people who live there.</p>
+    </div>
+    <div id="map"></div>
+    <div class="legend">
+      <span><i class="sw" style="background:#2f80ed"></i>clear</span>
+      <span><i class="sw" style="background:#a3b14b"></i>cloudy</span>
+      <span><i class="sw" style="background:#b7791f"></i>muddy</span>
+      <span><i class="sw" style="background:#7b341e"></i>very muddy</span>
+      <span><i class="pin"></i>community report</span>
+    </div>
+    <div id="panel" class="panel" hidden></div>
+    <h2 class="sub">Latest reports</h2>
+    <div id="feed" class="cards"></div>
+  </section>
+
+  <!-- REPORT -->
+  <section class="view" data-view="report" hidden>
+    <h1>Report galamsey</h1>
+    <div class="safety">
+      <b>Stay safe first.</b> Don't confront anyone and don't film if people can see you doing it.
+      You don't need to give your name. Photos are cleaned of location data before they leave your phone,
+      the spot is only shown to about 1 km, and every report is checked by a person before it goes up.
+      Don't name people in your report. Describe what you saw.
+    </div>
+    <form id="form" class="card form">
+      <label>Where is it?<input name="place" required maxlength="120" placeholder="Town, village or river, e.g. Pra river near Twifo Praso"></label>
+      <label>Region
+        <select name="region">
+          <option value="">Not sure</option>
+          <option>Ahafo</option><option>Ashanti</option><option>Bono</option><option>Bono East</option><option>Central</option><option>Eastern</option><option>Greater Accra</option><option>North East</option><option>Northern</option><option>Oti</option><option>Savannah</option><option>Upper East</option><option>Upper West</option><option>Volta</option><option>Western</option><option>Western North</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>What's being dug up?</legend>
+        <div class="seg">
+          <label><input type="radio" name="kind" value="river" checked><span>River or stream</span></label>
+          <label><input type="radio" name="kind" value="forest"><span>Forest</span></label>
+          <label><input type="radio" name="kind" value="farmland"><span>Farmland</span></label>
+          <label><input type="radio" name="kind" value="near_homes"><span>Near homes or a school</span></label>
+          <label><input type="radio" name="kind" value="other"><span>Other</span></label>
+        </div>
+      </fieldset>
+      <label>What did you see?<textarea name="body" required minlength="10" maxlength="2000" rows="5" placeholder="e.g. 3 excavators working on the riverbank since last week, water is brown from here down"></textarea></label>
+      <div class="pick">
+        <span>Mark the area (optional)</span>
+        <div id="pickmap"></div>
+        <button type="button" id="here" class="ghost">Use my location</button>
+      </div>
+      <label class="files">Photos or a short video (up to 4, video under 24 MB)
+        <input id="files" type="file" accept="image/*,video/mp4,video/quicktime" multiple>
+      </label>
+      <div id="thumbs" class="thumbs"></div>
+      <button class="primary" id="send">Send report</button>
+      <p id="formmsg" class="msg" hidden></p>
+    </form>
+  </section>
+
+  <!-- NEWS -->
+  <section class="view" data-view="news" hidden>
+    <h1>Galamsey news</h1>
+    <p class="lead">Every galamsey story from Ghanaian outlets, in one place. Updated every 30 minutes.</p>
+    <div id="news" class="news"></div>
+    <button id="more" class="ghost wide" hidden>Older stories</button>
+  </section>
+
+  <!-- HELP -->
+  <section class="view" data-view="help" hidden>
+    <h1>Who to call</h1>
+    <div class="card warn">
+      <b>There's no working galamsey hotline yet.</b> The government announced one, but months later reporters found the number being shared was someone's private phone.
+      Don't trust a "galamsey hotline" number you see on WhatsApp unless it's on an official .gov.gh website.
+    </div>
+    <div class="cards">
+      <article class="card"><h3>Ghana Police</h3><p>If someone is in danger, or there's violence or a threat.</p><p class="big"><a href="tel:191">191</a> · <a href="tel:18555">18555</a></p></article>
+      <article class="card"><h3>Your District Assembly</h3><p>The District Chief Executive chairs the district security council (DISEC), which is supposed to act on galamsey in the district.</p></article>
+      <article class="card"><h3>Forestry Commission</h3><p>Mining inside a forest reserve.</p><p><a href="https://fcghana.org" rel="noopener">fcghana.org</a></p></article>
+      <article class="card"><h3>Minerals Commission</h3><p>Checking whether a mine has a licence.</p><p><a href="https://www.mincom.gov.gh" rel="noopener">mincom.gov.gh</a></p></article>
+      <article class="card"><h3>EPA Ghana</h3><p>Pollution of rivers and land.</p><p><a href="https://www.epa.gov.gh" rel="noopener">epa.gov.gh</a></p></article>
+      <article class="card"><h3>Water Resources Commission</h3><p>River water quality. They take the turbidity readings.</p><p><a href="https://www.wrc-gh.org" rel="noopener">wrc-gh.org</a></p></article>
+      <article class="card"><h3>Community groups</h3><p>WACAM and A Rocha Ghana work with mining communities and can advise you, including on staying safe.</p></article>
+    </div>
+    <p class="fine">Know a number that works? Tell us on <a href="https://github.com/thisbboya/nsuo/issues">GitHub</a> with a link to where it's published.</p>
+  </section>
+
+  <!-- ONE REPORT -->
+  <section class="view" data-view="r" hidden>
+    <a href="#map" class="back">‹ Map</a>
+    <div id="one"></div>
+  </section>
+</main>
+
+<footer>
+  Satellite data: Copernicus Sentinel-2, via Microsoft Planetary Computer. Map © OpenStreetMap contributors.
+  River readings come from what officials have told the press, with links. Code on <a href="https://github.com/thisbboya/nsuo">GitHub</a>.
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+site_id,river,place,date,ntu,design_limit_ntu,who_said_it,source_url,notes
+daboase,Pra,Daboase intake,2026-08,11955,500,Graphic Business,https://www.graphic.com.gh/business/business-news/when-the-river-turns-brown-everyone-pays.html,raw water; 2 of 4 intake pumps working
+daboase,Pra,Daboase (WRC station),2025-02,4800,,Water Resources Commission via Sammy Gyamfi,https://www.myjoyonline.com/sammy-gyamfi-writes-on-the-fight-against-the-illegal-mining-menace/,government official quoting WRC
+daboase,Pra,Daboase (WRC station),2025-07,2820,,Water Resources Commission via Sammy Gyamfi,https://www.myjoyonline.com/sammy-gyamfi-writes-on-the-fight-against-the-illegal-mining-menace/,government official quoting WRC
+sekyere_hemang,Pra,Sekyere Hemang intake,2024-03,13000,2000,Ghana Water,https://www.graphic.com.gh/news/general-news/two-treatment-plants-on-river-pra-faces-possible-shut-down-due-to-illegal-mining.html,peak
+sekyere_hemang,Pra,Sekyere Hemang intake,2025,14000,2000,Ghana Water,https://www.myjoyonline.com/gwl-warns-of-severe-water-supply-challenges-in-cape-coast-and-elmina-due-to-galamsey-in-river-pra/,average; month not given
+kwanyaku,Ayensu,Kwanyaku headworks,2025-08,32000,2500,Ghana Water,https://allafrica.com/stories/202509040521.html,"""the previous week"" before early Sept 2025 visit"
+kwanyaku,Ayensu,Kwanyaku headworks,2025-09,11000,2500,Ghana Water,https://allafrica.com/stories/202509040521.html,on the day of the visit
+kwanyaku,Ayensu,Kwanyaku headworks,2025-09-06,94800,2500,JoyNews,https://www.myjoyonline.com/the-galamsey-war-and-gwls-fictitious-and-inaccurate-rebuttal/,disputed by Ghana Water
+kyebi,Birim,Kyebi (Kibi) intake,2026-10,50000,200,Abuakwa South MP,https://www.ghanaweb.com/mobile/wap/article.php?ID=2056248&nav=next,average; plant shut since Aug 2026 per this report
+kyebi,Birim,Birim,,64000,,analysis piece,https://www.myjoyonline.com/wealth-over-water-how-galamsey-is-threatening-ghanas-water-security/,date not given
+barekese,Offin,Barekese (WRC station),2024-07,41.9,,Water Resources Commission via Sammy Gyamfi,https://www.myjoyonline.com/improved-turbidity-in-key-rivers-shows-progress-in-galamsey-fight-sammy-gyamfi/,government official quoting WRC
+barekese,Offin,Barekese (WRC station),2025-07,18.2,,Water Resources Commission via Sammy Gyamfi,https://www.myjoyonline.com/improved-turbidity-in-key-rivers-shows-progress-in-galamsey-fight-sammy-gyamfi/,government official quoting WRC
+adiembra,Offin,Adiembra (WRC station),2025-02,5740,,Water Resources Commission via Sammy Gyamfi,https://www.myjoyonline.com/sammy-gyamfi-writes-on-the-fight-against-the-illegal-mining-menace/,government official quoting WRC
+adiembra,Offin,Adiembra (WRC station),2025-07,2205,,Water Resources Commission via Sammy Gyamfi,https://www.myjoyonline.com/sammy-gyamfi-writes-on-the-fight-against-the-illegal-mining-menace/,government official quoting WRC
+elubo,Tano,Elubo (WRC station),2024-07,1010,,Water Resources Commission via Sammy Gyamfi,https://www.myjoyonline.com/improved-turbidity-in-key-rivers-shows-progress-in-galamsey-fight-sammy-gyamfi/,government official quoting WRC
+elubo,Tano,Elubo (WRC station),2025-07,834,,Water Resources Commission via Sammy Gyamfi,https://www.myjoyonline.com/improved-turbidity-in-key-rivers-shows-progress-in-galamsey-fight-sammy-gyamfi/,government official quoting WRC
+potrase,Densu,Potrase (upstream),2024-10,1000,,Water Resources Commission officer,https://gna.org.gh/2024/10/galamsey-deadly-impact-on-densu-river-epa-demands-swift-solution/,"""exceeds 1,000"""

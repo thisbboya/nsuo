@@ -1,0 +1,6 @@
+node_modules
+.wrangler
+.dev.vars
+pipeline/run.log
+__pycache__
+.admin-token
