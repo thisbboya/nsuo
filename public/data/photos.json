@@ -20,5 +20,104 @@
    "src": "/img/daboase-after.jpg",
    "date": "2026-01-25"
   }
+ },
+ {
+  "id": "beposo",
+  "before": {
+   "src": "/img/beposo-before.jpg",
+   "date": "2017-01-27"
+  },
+  "after": {
+   "src": "/img/beposo-after.jpg",
+   "date": "2026-01-25"
+  }
+ },
+ {
+  "id": "dunkwa",
+  "before": {
+   "src": "/img/dunkwa-before.jpg",
+   "date": "2017-01-27"
+  },
+  "after": {
+   "src": "/img/dunkwa-after.jpg",
+   "date": "2026-01-25"
+  }
+ },
+ {
+  "id": "barekese",
+  "before": {
+   "src": "/img/barekese-before.jpg",
+   "date": "2017-01-07"
+  },
+  "after": {
+   "src": "/img/barekese-after.jpg",
+   "date": "2026-01-25"
+  }
+ },
+ {
+  "id": "kibi",
+  "before": {
+   "src": "/img/kibi-before.jpg",
+   "date": "2017-01-27"
+  },
+  "after": {
+   "src": "/img/kibi-after.jpg",
+   "date": "2026-01-25"
+  }
+ },
+ {
+  "id": "potrase",
+  "before": {
+   "src": "/img/potrase-before.jpg",
+   "date": "2017-01-27"
+  },
+  "after": {
+   "src": "/img/potrase-after.jpg",
+   "date": "2026-01-25"
+  }
+ },
+ {
+  "id": "nsawam",
+  "before": {
+   "src": "/img/nsawam-before.jpg",
+   "date": "2017-01-27"
+  },
+  "after": {
+   "src": "/img/nsawam-after.jpg",
+   "date": "2026-01-25"
+  }
+ },
+ {
+  "id": "swedru",
+  "before": {
+   "src": "/img/swedru-before.jpg",
+   "date": "2017-01-27"
+  },
+  "after": {
+   "src": "/img/swedru-after.jpg",
+   "date": "2026-01-25"
+  }
+ },
+ {
+  "id": "elubo",
+  "before": {
+   "src": "/img/elubo-before.jpg",
+   "date": "2017-12-26"
+  },
+  "after": {
+   "src": "/img/elubo-after.jpg",
+   "date": "2024-12-21"
+  }
+ },
+ {
+  "id": "weija",
+  "before": {
+   "src": "/img/weija-before.jpg",
+   "date": "2017-01-04"
+  },
+  "after": {
+   "src": "/img/weija-after.jpg",
+   "date": "2026-01-25"
+  }
  }
 ]
